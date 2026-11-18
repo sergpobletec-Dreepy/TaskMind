@@ -41,6 +41,15 @@ class GestorUsuarios:
     def cantidad_tareas(self, id_usuario):
         return sum(1 for t in self.tareas if t.usuario_asignado.id == id_usuario)
 
+    def cambiar_repositorio(self, nuevo_repositorio):
+        self._repositorio = nuevo_repositorio
+
+    def reemplazar_datos(self, nuevos_usuarios, nuevas_tareas):
+        self.usuarios.clear()
+        self.usuarios.extend(nuevos_usuarios)
+        self.tareas.clear()
+        self.tareas.extend(nuevas_tareas)
+
     def _validar_email_unico(self, email, excluir_id=None):
         normalizado = validar_email(email)
         if any(u.email == normalizado and u.id != excluir_id for u in self.usuarios):

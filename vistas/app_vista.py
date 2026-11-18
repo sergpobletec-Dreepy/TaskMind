@@ -1,11 +1,12 @@
 import tkinter as tk
 from tkinter import ttk
 
+from vistas.tab_configuracion import TabConfiguracion
 from vistas.tab_tareas import TabTareas
 from vistas.tab_usuarios import TabUsuarios
 
 
-class AppVista(tk.Tk): #hace que se construya la ventana principal de la aplicacion, con las pestanas de tareas y usuarios
+class AppVista(tk.Tk): #hace que se construya la ventana principal de la aplicacion, con las pestanas de tareas, usuarios y configuracion
     def __init__(self, gestor_usuarios, gestor_tareas):
         super().__init__()
         self.gestor_usuarios = gestor_usuarios
@@ -20,11 +21,23 @@ class AppVista(tk.Tk): #hace que se construya la ventana principal de la aplicac
 
         self.tab_tareas = TabTareas(self.notebook, gestor_tareas)
         self.tab_usuarios = TabUsuarios(self.notebook, gestor_usuarios, al_cambiar=self._al_cambiar_usuarios)
+        self.tab_configuracion = TabConfiguracion(
+            self.notebook,
+            gestor_usuarios,
+            gestor_tareas,
+            al_cambiar_repositorio=self._al_cambiar_repositorio,
+        )
 
         self.notebook.add(self.tab_tareas, text="Tareas")
         self.notebook.add(self.tab_usuarios, text="Usuarios")
+        self.notebook.add(self.tab_configuracion, text="Configuración")
 
     def _al_cambiar_usuarios(self): #hace que al cambiar los datos de un usuario, se actualicen los datos de la tabla de usuarios 
+        self.tab_tareas.refrescar_usuarios()
+        self.tab_tareas.refrescar()
+
+    def _al_cambiar_repositorio(self): #actualiza todas las pestanas si se cambia entre JSON y Base de Datos
+        self.tab_usuarios.refrescar()
         self.tab_tareas.refrescar_usuarios()
         self.tab_tareas.refrescar()
 

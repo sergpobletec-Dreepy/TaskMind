@@ -73,6 +73,15 @@ class GestorTareasController:
             resultado = [t for t in resultado if t.usuario_asignado.id == id_usuario]
         return resultado
 
+    def cambiar_repositorio(self, nuevo_repositorio):
+        self._repositorio = nuevo_repositorio
+
+    def reemplazar_datos(self, nuevos_usuarios, nuevas_tareas):
+        self.usuarios.clear()
+        self.usuarios.extend(nuevos_usuarios)
+        self.tareas.clear()
+        self.tareas.extend(nuevas_tareas)
+
     def _obtener_usuario(self, id_usuario):
         usuario = next((u for u in self.usuarios if u.id == id_usuario), None)
         if not usuario:

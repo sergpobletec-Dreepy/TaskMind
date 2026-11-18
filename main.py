@@ -1,15 +1,22 @@
 from controladores.gestor_tareas import GestorTareasController
 from controladores.gestor_usuarios import GestorUsuarios
-from persistencia.repositorio import RepositorioJSON
+from persistencia import RepositorioJSON, cargar_configuracion, crear_repositorio
 from vistas.app_vista import AppVista
 
 
 if __name__ == "__main__":
-    repositorio = RepositorioJSON()
+    config = cargar_configuracion()
+    repositorio = crear_repositorio(config)
+    
     try:
         usuarios, tareas = repositorio.cargar_datos()
-    except ValueError as error:
-        raise SystemExit(f"No se pudieron cargar los datos: {error}") from error
+    except Exception as error:
+        print(f"[Aviso] No se pudo conectar al repositorio principal ({error}). Usando JSON de respaldo.")
+        repositorio = RepositorioJSON()
+        try:
+            usuarios, tareas = repositorio.cargar_datos()
+        except Exception as json_error:
+            usuarios, tareas = [], []
 
     gestor_usuarios = GestorUsuarios(usuarios, tareas, repositorio)
     gestor_tareas = GestorTareasController(usuarios, tareas, repositorio)

@@ -38,5 +38,15 @@
         "tipo": "AltaPrioridad",
         "horas_estimadas": 1,
         "fecha_limite": "2026-12-12"
+    },
+    {
+        "id": 5,
+        "titulo": "sacar la basura",
+        "descripcion": "en la manana",
+        "estado": "PENDIENTE",
+        "usuario_id": 6,
+        "tipo": "AltaPrioridad",
+        "horas_estimadas": 2,
+        "fecha_limite": "2026-12-16"
     }
 ]
